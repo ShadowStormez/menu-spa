@@ -1,0 +1,21 @@
+# fly.toml app configuration file generated for menyou-telegram-bot on 2026-12-12T15:51:17+03:30
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'menyou-telegram-bot'
+primary_region = 'fra'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  PYTHONUNBUFFERED = '1'
+
+[processes]
+  bot = 'python -m bot.main'
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
